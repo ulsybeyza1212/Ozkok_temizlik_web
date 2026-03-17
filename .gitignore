@@ -1,0 +1,15 @@
+# Bağımlılıklar
+node_modules/
+
+# Ortam / gizli dosyalar (şifreler burada)
+.env
+.env.local
+.env.*.local
+
+# IDE / işletim sistemi
+.DS_Store
+Thumbs.db
+*.log
+
+# NOT: images/ ve uploads/ ve data/ .gitignore'da DEĞİL;
+# görsellerin GitHub'da görünmesi için bu klasörlerin commit edilmesi gerekir.

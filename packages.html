@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="tr" data-wf-domain="bloom-r-webflow-template.webflow.io" data-wf-page="packages">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Paketlerimiz | Özkök Temizlik</title>
+  <meta name="description" content="Özkök Temizlik hizmet paketleri ve fiyatları. Aylık ve yıllık paket seçenekleri."/>
+  <link href="web.css" rel="stylesheet" type="text/css"/>
+  <link href="https://cdn.prod.website-files.com/681b04c67ed0d3f6f2904e8d/681b04c67ed0d3f6f29051cf_Favicon.png" rel="shortcut icon" type="image/x-icon"/>
+  <style>
+    .paketler-randevu-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; max-width: 1000px; margin: 0 auto; }
+    /* Hero bölümünü aşağı al – Özkök Temizlik logosu tam görünsün */
+    .paketler-hero-ust-bosluk { min-height: 14rem; }
+    @media (max-width: 767px) { .paketler-hero-ust-bosluk { min-height: 12rem; } }
+    @media (max-width: 767px) { .paketler-randevu-wrap { grid-template-columns: 1fr; } }
+    .randevu-card { background: #f8f8f8; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    .randevu-card .rezervasyon-form { max-width: none; }
+    .randevu-card .form-group-rez label { font-weight: 600; color: #333; }
+    .randevu-card .rezervasyon-form input, .randevu-card .rezervasyon-form select, .randevu-card .rezervasyon-form textarea { padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.12); background: #fff; }
+    .randevu-card .rezervasyon-form input:focus, .randevu-card .rezervasyon-form select:focus, .randevu-card .rezervasyon-form textarea:focus { outline: none; border-color: var(--matte,#2f2f2f); box-shadow: 0 0 0 3px rgba(47,47,47,0.08); }
+    .randevu-card #rez-gonder { width: 100%; justify-content: center; padding: 0.9rem 1.5rem; border-radius: 10px; margin-top: 0.5rem; }
+    .randevu-info-side { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    .randevu-info-side h4 { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; color: #1a1a1a; }
+    .randevu-info-side p { font-size: 0.95rem; line-height: 1.65; color: #555; margin: 0 0 1rem; }
+    .randevu-info-side .contact-mini { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(0,0,0,0.08); }
+    .randevu-info-side .contact-mini a { color: var(--matte,#2f2f2f); text-decoration: none; font-weight: 600; }
+    .paketler-hakkinda-section { background: #f6f6f6; border-radius: 16px; padding: 2.5rem 2rem; max-width: 900px; margin: 0 auto; }
+    .paketler-hakkinda-section h3 { font-size: 1.35rem; font-weight: 700; margin: 0 0 1rem; color: #1a1a1a; }
+    .paketler-hakkinda-section p, .paketler-hakkinda-section ul { font-size: 0.98rem; line-height: 1.7; color: #444; margin: 0 0 1rem; }
+    .paketler-hakkinda-section ul { padding-left: 1.25rem; }
+    .paket-bilgi-kartlari-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .paket-bilgi-kart { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 16px; padding: 1.75rem; box-shadow: 0 4px 16px rgba(0,0,0,0.05); transition: box-shadow 0.2s; }
+    .paket-bilgi-kart:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .paket-bilgi-kart .paket-kart-etiket { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #666; margin: 0 0 0.5rem; }
+    .paket-bilgi-kart .paket-kart-baslik { font-size: 1.2rem; font-weight: 700; color: #1a1a1a; margin: 0 0 0.75rem; line-height: 1.3; }
+    .paket-bilgi-kart .paket-kart-aciklama { font-size: 0.9rem; line-height: 1.65; color: #555; margin: 0 0 1rem; }
+    .paket-bilgi-kart .paket-kart-maddeler { margin: 0 0 1.25rem; padding-left: 1.1rem; font-size: 0.88rem; line-height: 1.7; color: #444; }
+    .paket-bilgi-kart .paket-kart-maddeler li { margin-bottom: 0.25rem; }
+    .paket-bilgi-kart .paket-kart-btn { display: inline-block; margin-top: 0.25rem; font-size: 0.9rem; font-weight: 600; color: var(--matte,#2f2f2f); text-decoration: none; }
+    .paket-bilgi-kart .paket-kart-btn:hover { text-decoration: underline; }
+    /* Paketler sayfası: minimalist modern kartlar */
+    .paketler-kart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+      align-items: stretch;
+    }
+    .paketler-kart-grid .w-dyn-list {
+      min-width: 0;
+      max-width: none;
+      display: flex;
+      flex: 1 1 auto;
+    }
+    .paketler-kart-grid .w-dyn-list:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: none;
+    }
+    .paketler-kart-grid .pricing-link.w-dyn-items {
+      flex: 1;
+      display: flex;
+      min-width: 0;
+    }
+    .paketler-kart-grid .paket-kart-modern {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      padding: 1.5rem;
+      min-width: 0;
+      max-width: none;
+      box-shadow: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+    }
+    .paketler-kart-grid .paket-kart-modern:hover {
+      border-color: #e0e0e0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+    .paketler-kart-grid .paket-kart-modern h6 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #888;
+      margin: 0 0 0.5rem;
+    }
+    .paketler-kart-grid .paket-kart-modern h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0 0 0.5rem;
+      line-height: 1.35;
+    }
+    .paketler-kart-grid .paket-kart-modern .paket-kart-aciklama {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #666;
+      margin: 0 0 0.75rem;
+    }
+    .paketler-kart-grid .paket-kart-modern .paket-kart-maddeler-minimal {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0;
+      font-size: 0.8rem;
+      color: #555;
+      line-height: 1.45;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .paketler-kart-grid .paket-kart-modern .paket-kart-maddeler-minimal li {
+      position: relative;
+      padding-left: 0.75rem;
+      margin-bottom: 0.2rem;
+    }
+    .paketler-kart-grid .paket-kart-modern .paket-kart-maddeler-minimal li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: #999;
+      font-weight: 700;
+    }
+    .paketler-kart-grid .paket-kart-modern .horizontal-line._100 {
+      height: 1px;
+      background: #eee;
+      margin: 0 0 1rem;
+    }
+    .paketler-kart-grid .paket-kart-modern .check-wrapper {
+      gap: 0.4rem;
+    }
+    .paketler-kart-grid .paket-kart-modern .price-flex-highlight {
+      margin-left: 0;
+      padding: 0.25rem 0;
+      border: none;
+      gap: 0.5rem;
+    }
+    .paketler-kart-grid .paket-kart-modern .price-flex-highlight p {
+      font-size: 0.85rem;
+      color: #555;
+      margin: 0;
+    }
+    .paketler-kart-grid .paket-kart-modern .price-flex-highlight .small-icon {
+      width: 14px;
+      height: 14px;
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+    .paketler-kart-grid .paket-kart-modern .paket-kart-inner {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+    .paketler-kart-grid .paket-kart-modern .paket-kart-fiyat {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0;
+      margin-top: auto;
+      padding: 0.75rem 0;
+      border-top: 1px solid #f0f0f0;
+      flex-shrink: 0;
+    }
+    .paketler-kart-grid .paket-kart-modern .button {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      justify-content: center;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      transition: background 0.2s ease, opacity 0.2s ease;
+      margin-top: auto;
+      flex-shrink: 0;
+      text-align: center;
+      text-decoration: none;
+    }
+    .paketler-kart-grid .paket-kart-modern .button > div {
+      display: block;
+    }
+    .paketler-kart-grid .paket-kart-modern .button:hover {
+      background: #333;
+    }
+    .paketler-kart-grid .paket-kart-modern .space-text,
+    .paketler-kart-grid .paket-kart-modern .space-semi { height: 0; margin: 0; }
+    .paketler-kart-grid .paket-kart-modern img[style*="object-fit"] {
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .footer-grid-modern { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; padding: 2.5rem 2rem; background: #f0f0f0; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+    @media (max-width: 767px) { .footer-grid-modern { grid-template-columns: 1fr; padding: 1.5rem; } }
+    .footer-grid-modern .footer-top-email { grid-column: 1/-1; font-size: 1.5rem; font-weight: 700; margin: 0 0 0.5rem; }
+    .footer-grid-modern .footer-block h5 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #333; margin: 0 0 0.75rem; }
+    .footer-grid-modern .footer-block p, .footer-grid-modern .footer-block .footer-contact-line { font-size: 0.9rem; line-height: 1.6; color: #444; margin: 0 0 0.35rem; }
+    .footer-grid-modern .footer-block a.footer-link { color: inherit; text-decoration: none; }
+    .footer-whatsapp { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; color: #25D366; font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+    /* Paket kartları: beyaz arka plan, siyah-beyaz-açık gri tonları */
+    .paketler-kart-grid .paket-kart-modern {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      color: #1a1a1a;
+    }
+    .paketler-kart-grid .paket-kart-modern:hover {
+      border-color: #d0d0d0;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    }
+    .paketler-kart-grid .paket-kart-modern h6 {
+      color: #1a1a1a;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+    }
+    .paketler-kart-grid .paket-kart-modern h3 {
+      color: #1a1a1a;
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+    }
+    .paketler-kart-grid .paket-kart-modern .paket-kart-aciklama {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #666;
+      margin-bottom: 0.75rem;
+    }
+    .paketler-kart-grid .paket-kart-modern .paket-kart-maddeler-minimal {
+      color: #444;
+    }
+    .paketler-kart-grid .paket-kart-modern .paket-kart-maddeler-minimal li::before {
+      color: #666;
+    }
+    .paketler-kart-grid .paket-kart-modern .paket-kart-fiyat {
+      color: #1a1a1a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-top-color: #eee;
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+    .paketler-kart-grid .paket-kart-modern .button {
+      background: #1a1a1a;
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      margin-top: 1rem;
+    }
+    .paketler-kart-grid .paket-kart-modern .button:hover {
+      background: #333;
+      color: #fff;
+    }
+    .nav-tabs .outline-button { border-radius: 10px; padding: 0.65rem 1.5rem; font-weight: 600; transition: all 0.2s ease; }
+    .nav-tabs .outline-button.w--current { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+    .nav-tabs .outline-button:not(.w--current) { background: #fff; color: #1a1a1a; border: 2px solid #e0e0e0; }
+    .nav-tabs .outline-button:not(.w--current):hover { border-color: #666; color: #333; }
+  </style>
+</head>
+<body class="body">
+  <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" role="banner" class="navbar w-nav">
+    <div class="container-nav w-container">
+      <a href="index.html" class="logo-brand w-nav-brand" aria-label="Özkök Temizlik">
+        <img src="images/logo1.png" alt="Özkök Temizlik" class="navbar-logo-img"/>
+      </a>
+      <nav class="section-nav" role="navigation">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="hakkımızda.html">Hakkımızda</a>
+        <a href="hizmetler.html">Hizmetler</a>
+        <a href="kurumsal.html">Kurumsal</a>
+        <a href="packages.html#randevu">Randevu Al</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mouse-wrapper">
+    <div class="mouse"></div>
+  </div>
+
+  <div class="space-page-top paketler-hero-ust-bosluk"></div>
+
+  <section class="section">
+    <div class="w-layout-blockcontainer container-full padding-72px w-container">
+      <div class="title-wrapper gap-half">
+        <div class="w-layout-hflex subheading">
+          <h6 data-content="hizmetler.paketlerBaslik">Fiyatlandırma</h6>
+        </div>
+        <h2 class="paketler-ana-baslik" data-content="hizmetler.paketlerHeroBaslik" style="white-space: pre-line;">İhtiyacınıza Uygun
+Paketlerle
+Profesyonel Temizlik
+Hizmeti.</h2>
+        <p class="max-width-30vw" data-content="hizmetler.heroSubtitle">İhtiyacınıza uygun paketlerle kaliteli temizlik hizmeti.</p>
+      </div>
+      <div class="space-mid"></div>
+      <div data-current="İstanbul" data-easing="ease" data-duration-in="300" data-duration-out="100" class="w-tabs">
+        <div class="nav-tabs w-tab-menu">
+          <a data-w-tab="İstanbul" class="outline-button w-inline-block w-tab-link w--current">
+            <div>İstanbul</div>
+          </a>
+          <a data-w-tab="Kayseri" class="outline-button w-inline-block w-tab-link">
+            <div>Kayseri</div>
+          </a>
+        </div>
+        <div class="tabs-content w-tab-content">
+          <div data-w-tab="İstanbul" class="w-tab-pane w--tab-active">
+            <div id="paketler-istanbul" class="pricing-grid-half paketler-kart-grid"></div>
+          </div>
+          <div data-w-tab="Kayseri" class="w-tab-pane">
+            <div id="paketler-kayseri" class="pricing-grid-half paketler-kart-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section video-section" style="display:none">
+    <div class="w-layout-blockcontainer container-full w-container">
+      <div class="video-container" data-content-video="hizmetler.paketlerVideoUrl"></div>
+    </div>
+  </section>
+
+  <section id="randevu" class="section">
+    <div class="w-layout-blockcontainer container-full padding-72px w-container">
+      <div class="title-wrapper gap-half">
+        <div class="w-layout-hflex subheading">
+          <h6>Randevu</h6>
+        </div>
+        <h2>Randevu Al</h2>
+        <p class="max-width-30vw">Seçtiğiniz paket için tarih ve saat dilimini belirleyin. Randevu talebiniz değerlendirildikten sonra onaylanacak ve bilgilendirileceksiniz. Abonelik ve düzenli hizmet için bu paket üzerinden randevu oluşturabilirsiniz.</p>
+      </div>
+      <div class="space-mid"></div>
+      <div class="paketler-randevu-wrap">
+        <div class="randevu-card">
+          <div class="rezervasyon-form" style="max-width: none;">
+            <div class="form-group-rez">
+              <label for="rez-paket">Paket</label>
+              <select id="rez-paket" required>
+                <option value="">Paket seçin</option>
+              </select>
+            </div>
+            <div class="form-group-rez">
+              <label for="rez-tarih">Tarih</label>
+              <input type="date" id="rez-tarih" required min="">
+            </div>
+            <div class="form-group-rez">
+              <label>Saat dilimi</label>
+              <div class="slot-list" id="rez-slots">
+                <label class="slot-option"><input type="radio" name="rez-slot" value="09:00-12:00"/> 09:00 – 12:00</label>
+                <label class="slot-option"><input type="radio" name="rez-slot" value="12:00-15:00"/> 12:00 – 15:00</label>
+                <label class="slot-option"><input type="radio" name="rez-slot" value="15:00-18:00"/> 15:00 – 18:00</label>
+              </div>
+            </div>
+            <div class="form-group-rez">
+              <label for="rez-ad">Ad Soyad</label>
+              <input type="text" id="rez-ad" required placeholder="Adınız soyadınız"/>
+            </div>
+            <div class="form-group-rez">
+              <label for="rez-email">E-posta</label>
+              <input type="email" id="rez-email" required placeholder="ornek@email.com"/>
+            </div>
+            <div class="form-group-rez">
+              <label for="rez-telefon">Telefon</label>
+              <input type="tel" id="rez-telefon" placeholder="05XX XXX XX XX"/>
+            </div>
+            <div class="form-group-rez">
+              <label for="rez-not">Not</label>
+              <textarea id="rez-not" rows="3" placeholder="Eklemek istediğiniz not (isteğe bağlı)"></textarea>
+            </div>
+            <div class="form-group-rez form-actions">
+              <button type="button" class="button-with-circle-icon w-inline-block" id="rez-gonder">
+                <div>Randevu Talebi Gönder</div>
+              </button>
+              <p id="rez-mesaj" class="rez-mesaj" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <div class="randevu-info-side">
+          <h4>Nasıl işliyor?</h4>
+          <p>Formu doldurup gönderin. Ekibimiz talebinizi inceleyecek ve uygun tarih/saat için sizinle iletişime geçecek.</p>
+          <p>Seçtiğiniz paket ve müsaitlik durumuna göre randevunuz onaylanacaktır. Abonelik sistemi randevu talebinize bağlıdır; paket seçip randevu oluşturmanız yeterlidir.</p>
+          <div class="contact-mini">
+            <p><strong>Hızlı iletişim:</strong></p>
+            <p><a href="mailto:info@ozkoktemizlik.com">info@ozkoktemizlik.com</a></p>
+            <p><a href="tel:+905396569565">0539 65 69565</a> (Özkök)</p>
+            <a href="https://wa.me/905396569565" target="_blank" rel="noopener noreferrer" class="footer-whatsapp">WhatsApp ile yazın</a>
+          </div>
+        </div>
+      </div>
+      <div class="space-large"></div>
+    </div>
+  </section>
+
+  <section class="section site-footer-section">
+    <div class="w-layout-blockcontainer container-full padding-72px w-container">
+      <div class="space-large"></div>
+      <div class="site-footer-card">
+        <div class="site-footer-col">
+          <h5>Hakkımızda</h5>
+          <h4 class="site-footer-email">info@ozkoktemizlik.com</h4>
+          <p>Özkök Temizlik olarak güvenilir, kaliteli temizlik hizmeti sunuyoruz. Müşteri memnuniyeti ön planda.</p>
+        </div>
+        <div class="site-footer-col">
+          <h5>İletişim</h5>
+          <p><a href="mailto:info@ozkoktemizlik.com" class="footer-link">info@ozkoktemizlik.com</a></p>
+        </div>
+        <div class="site-footer-col">
+          <h5>Bağlantılar</h5>
+          <p><a href="kurumsal.html" class="footer-link">Hakkımızda</a></p>
+          <p><a href="packages.html" class="footer-link">Paketler</a></p>
+          <p><a href="index.html#iletisim" class="footer-link">İletişim</a></p>
+        </div>
+      </div>
+      <div class="space"></div>
+      <div class="site-footer-nav">
+        <a href="index.html" class="centered w-inline-block">Ana Sayfa</a>
+        <a href="kurumsal.html" class="centered w-inline-block">Hakkımızda</a>
+        <a href="hizmetler.html" class="centered w-inline-block">Hizmetler</a>
+      </div>
+      <div class="space-semi"></div>
+      <div class="site-footer-nav">
+        <a href="index.html#iletisim" class="centered w-inline-block">İletişim</a>
+        <a href="packages.html" class="centered w-inline-block w--current">Paketler</a>
+        <a href="kurumsal.html" class="centered w-inline-block">KVKK</a>
+      </div>
+      <div class="space-semi"></div>
+      <div class="site-footer-nav">
+        <a href="blog.html" class="centered w-inline-block">Sosyal Medya</a>
+      </div>
+      <div class="space-semi"></div>
+      <h6 class="centered site-footer-copy">© 2025 ÖZKÖK TEMİZLİK. TÜM HAKLARI SAKLIDIR. Design by MUBU AJANS</h6>
+      <div class="space-large"></div>
+      <div class="cut-wrapper">
+        <div class="footer-wrapper">
+          <h5 class="footer-h5">Biz</h5>
+          <h1 class="footer-title footer-title-logo"><span class="hero-brand"><span class="hero-o-dots">O</span>z<span class="hero-bar" aria-hidden="true"></span>K<span class="hero-o-dots">O</span>k Temizlik</span></h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js" type="text/javascript" crossorigin="anonymous"></script>
+  <script src="https://cdn.prod.website-files.com/681b04c67ed0d3f6f2904e8d/js/webflow.schunk.17cf2ef85bc0836d.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/681b04c67ed0d3f6f2904e8d/js/webflow.schunk.1b9b7441043dfc1f.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/681b04c67ed0d3f6f2904e8d/js/webflow.schunk.f68d7525e3bfa3d5.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/681b04c67ed0d3f6f2904e8d/js/webflow.915223a1.40e84d2d72329456.js" type="text/javascript"></script>
+  <script src="main.js" type="text/javascript"></script>
+  <script src="content-loader.js" type="text/javascript"></script>
+  <script>
+(function () {
+  function buildCard(p, index, isYearly) {
+    var cardClass = 'price-card paket-kart-modern';
+    var linkClass = 'pricing-link w-dyn-items';
+    var maddeler = (p.maddeler && p.maddeler.length) ? p.maddeler : [];
+    var listHtml = maddeler.length ? '<ul class="paket-kart-maddeler-minimal">' + maddeler.map(function (m) {
+      var text = typeof m === 'string' ? m : (m.baslik || m);
+      return '<li>' + text + '</li>';
+    }).join('') + '</ul>' : '';
+    var fiyatHtml = '';
+    var aciklamaHtml = (p.aciklama && p.aciklama.trim()) ? '<p class="paket-kart-aciklama">' + p.aciklama + '</p>' : '';
+    var cardInner =
+      '<div class="paket-kart-inner">' +
+      '<h6>' + (p.etiket || 'Paket') + '</h6>' +
+      '<h3>' + (p.ad || '') + '</h3>' +
+      aciklamaHtml +
+      listHtml +
+      fiyatHtml +
+      '<a href="packages.html?paket=' + (p.id || '') + '#randevu" class="button w-inline-block"><div>Randevu oluştur</div></a>' +
+      '</div>';
+
+    return '<div class="w-dyn-list">' +
+      '<div role="list" class="' + linkClass + '">' +
+      '<div role="listitem" class="' + cardClass + ' w-dyn-item">' + cardInner + '</div>' +
+      '</div></div>';
+  }
+
+  function renderPaketler(paketler, containerId, isYearly) {
+    var el = document.getElementById(containerId);
+    if (!el || !paketler || !paketler.length) return;
+    var html = paketler.map(function (p, i) { return buildCard(p, i, isYearly); }).join('');
+    el.innerHTML = html;
+  }
+
+  document.addEventListener('contentReady', function (e) {
+    var c = e.detail;
+    var paketler = (c.hizmetler && c.hizmetler.paketler) || [];
+    var paketlerIstanbul = paketler.filter(function (p) { return (p.id || '').indexOf('ist-') === 0; });
+    var paketlerKayseri = paketler.filter(function (p) { return (p.id || '').indexOf('kay-') === 0; });
+    renderPaketler(paketlerIstanbul, 'paketler-istanbul', false);
+    renderPaketler(paketlerKayseri, 'paketler-kayseri', false);
+    // Randevu formu: tüm paketler (İstanbul + Kayseri)
+    var sel = document.getElementById('rez-paket');
+    if (sel) {
+      sel.innerHTML = '<option value="">Paket seçin</option>';
+      paketler.forEach(function (p) {
+        var opt = document.createElement('option');
+        opt.value = p.id || '';
+        opt.textContent = (p.ad || p.etiket || 'Paket');
+        opt.dataset.packageName = p.ad || '';
+        sel.appendChild(opt);
+      });
+      // URL'de ?paket= varsa o paketi seç ve randevu bölümüne kaydır
+      var params = new URLSearchParams(window.location.search);
+      var paketId = params.get('paket');
+      if (paketId && paketId.trim()) {
+        sel.value = paketId.trim();
+        if (window.location.hash === '#randevu') {
+          var randevuEl = document.getElementById('randevu');
+          if (randevuEl) randevuEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+  });
+
+  // Sayfa yüklendiğinde hash #randevu ve ?paket= varsa randevu bölümüne kaydır (content'ten önce yüklenmiş olabilir)
+  (function checkRandevuHash() {
+    if (window.location.hash !== '#randevu') return;
+    var randevuEl = document.getElementById('randevu');
+    if (randevuEl) randevuEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  })();
+
+  var tabLinks = document.querySelectorAll('.w-tab-link');
+  var tabPanes = document.querySelectorAll('.w-tab-pane');
+  tabLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var tab = link.getAttribute('data-w-tab');
+      tabLinks.forEach(function (l) { l.classList.remove('w--current'); });
+      tabPanes.forEach(function (p) { p.classList.remove('w--tab-active'); });
+      link.classList.add('w--current');
+      var pane = document.querySelector('.w-tab-pane[data-w-tab="' + tab + '"]');
+      if (pane) pane.classList.add('w--tab-active');
+    });
+  });
+
+  // Randevu formu: tarih min = bugün, dolu saatleri güncelle, gönder
+  (function () {
+    var tarihEl = document.getElementById('rez-tarih');
+    var slotsEl = document.getElementById('rez-slots');
+    var gonderBtn = document.getElementById('rez-gonder');
+    var mesajEl = document.getElementById('rez-mesaj');
+    if (!tarihEl || !slotsEl || !gonderBtn || !mesajEl) return;
+
+    function todayStr() {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    tarihEl.setAttribute('min', todayStr());
+
+    function updateSlotsForDate(date) {
+      if (!date) {
+        slotsEl.querySelectorAll('.slot-option').forEach(function (lab) {
+          lab.classList.remove('slot-taken');
+          var inp = lab.querySelector('input');
+          if (inp) inp.disabled = false;
+        });
+        return;
+      }
+      fetch('/api/availability?date=' + encodeURIComponent(date))
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var taken = (data && data.taken) || [];
+          slotsEl.querySelectorAll('.slot-option').forEach(function (lab) {
+            var inp = lab.querySelector('input[name="rez-slot"]');
+            if (!inp) return;
+            var val = inp.value;
+            var isTaken = taken.indexOf(val) !== -1;
+            lab.classList.toggle('slot-taken', isTaken);
+            inp.disabled = isTaken;
+            if (isTaken) inp.checked = false;
+          });
+        })
+        .catch(function () {
+          slotsEl.querySelectorAll('.slot-option').forEach(function (lab) {
+            lab.classList.remove('slot-taken');
+            var inp = lab.querySelector('input');
+            if (inp) inp.disabled = false;
+          });
+        });
+    }
+
+    tarihEl.addEventListener('change', function () {
+      updateSlotsForDate(tarihEl.value);
+    });
+
+    gonderBtn.addEventListener('click', function () {
+      var paketSel = document.getElementById('rez-paket');
+      var slotChecked = document.querySelector('input[name="rez-slot"]:checked');
+      var ad = document.getElementById('rez-ad').value.trim();
+      var email = document.getElementById('rez-email').value.trim();
+      var telefon = document.getElementById('rez-telefon').value.trim();
+      var not = document.getElementById('rez-not').value.trim();
+
+      mesajEl.textContent = '';
+      mesajEl.className = 'rez-mesaj';
+
+      if (!paketSel || !paketSel.value) {
+        mesajEl.textContent = 'Lütfen bir paket seçin.';
+        mesajEl.classList.add('rez-error');
+        return;
+      }
+      if (!tarihEl.value) {
+        mesajEl.textContent = 'Lütfen tarih seçin.';
+        mesajEl.classList.add('rez-error');
+        return;
+      }
+      if (!slotChecked || slotChecked.disabled) {
+        mesajEl.textContent = 'Lütfen müsait bir saat dilimi seçin.';
+        mesajEl.classList.add('rez-error');
+        return;
+      }
+      if (!ad) {
+        mesajEl.textContent = 'Ad soyad gerekli.';
+        mesajEl.classList.add('rez-error');
+        return;
+      }
+      if (!email) {
+        mesajEl.textContent = 'E-posta gerekli.';
+        mesajEl.classList.add('rez-error');
+        return;
+      }
+
+      gonderBtn.disabled = true;
+      mesajEl.textContent = 'Gönderiliyor…';
+
+      var payload = {
+        packageId: paketSel.value,
+        packageName: (paketSel.options[paketSel.selectedIndex] && paketSel.options[paketSel.selectedIndex].dataset.packageName) || paketSel.options[paketSel.selectedIndex].textContent,
+        date: tarihEl.value,
+        timeSlot: slotChecked.value,
+        name: ad,
+        email: email,
+        phone: telefon,
+        note: not
+      };
+
+      fetch('/api/reservations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) {
+          if (r.status === 409) return r.json().then(function (d) { throw new Error(d.error || 'Bu saat dolu.'); });
+          if (!r.ok) return r.json().then(function (d) { throw new Error(d.error || 'Talep gönderilemedi.'); });
+          return r.json();
+        })
+        .then(function (data) {
+          mesajEl.textContent = data.message || 'Randevu talebiniz alındı. Onay sonrası bilgilendirileceksiniz.';
+          mesajEl.classList.add('rez-success');
+          // Firmaya WhatsApp ile bilgi gitmesi için hazır mesajı aç (yeni sekmede)
+          var paketAd = (paketSel.options[paketSel.selectedIndex] && paketSel.options[paketSel.selectedIndex].dataset.packageName) || paketSel.options[paketSel.selectedIndex].textContent;
+          var whatsappText = 'Merhaba, web sitenizden randevu talebi oluşturdum.\n\n' +
+            'Paket: ' + paketAd + '\n' +
+            'Tarih: ' + payload.date + '\n' +
+            'Saat: ' + payload.timeSlot + '\n' +
+            'Ad Soyad: ' + payload.name + '\n' +
+            'E-posta: ' + payload.email + '\n' +
+            'Telefon: ' + (payload.phone || '-') + (payload.note ? '\nNot: ' + payload.note : '');
+          var waUrl = 'https://wa.me/905396569565?text=' + encodeURIComponent(whatsappText);
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+          document.getElementById('rez-ad').value = '';
+          document.getElementById('rez-email').value = '';
+          document.getElementById('rez-telefon').value = '';
+          document.getElementById('rez-not').value = '';
+          if (slotChecked) slotChecked.checked = false;
+          updateSlotsForDate(tarihEl.value);
+        })
+        .catch(function (err) {
+          mesajEl.textContent = err.message || 'Bağlantı hatası. Lütfen sitede sunucu çalışıyorsa tekrar deneyin (örn. http://localhost:3000).';
+          mesajEl.classList.add('rez-error');
+        })
+        .then(function () {
+          gonderBtn.disabled = false;
+        });
+    });
+  })();
+})();
+  </script>
+</body>
+</html>

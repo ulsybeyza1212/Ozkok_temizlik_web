@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Görseller neden boş? – Kontrol</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 1rem; }
+    h1 { font-size: 1.2rem; }
+    .ok { color: green; }
+    .fail { color: red; }
+    .box { background: #f5f5f5; padding: 1rem; margin: 1rem 0; border-radius: 8px; }
+    code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Görseller neden boş? – Hızlı kontrol</h1>
+  <p>Bu sayfayı <strong>GitHub Pages’te açın</strong> (örn. <code>https://KULLANICI.github.io/REPO/gorseller-neden-bos.html</code>). Aşağıdaki sonuçlar sayfada görsellerin neden boş göründüğünü gösterir.</p>
+  <div class="box">
+    <p><strong>uploads/ klasörü:</strong> <span id="uploads">Kontrol ediliyor…</span></p>
+    <p><strong>images/ klasörü:</strong> <span id="images">Kontrol ediliyor…</span></p>
+    <p><strong>data/content-fallback.js:</strong> <span id="data">Kontrol ediliyor…</span></p>
+  </div>
+  <p id="sonuc"></p>
+  <script>
+    (function () {
+      var base = location.pathname.replace(/\/[^/]*$/, '/');
+      function check(url, id) {
+        var img = new Image();
+        img.onload = function () { document.getElementById(id).innerHTML = '<span class="ok">Var</span>'; };
+        img.onerror = function () { document.getElementById(id).innerHTML = '<span class="fail">Yok / 404</span>'; };
+        if (id === 'data') {
+          var s = document.createElement('script');
+          s.src = base + 'data/content-fallback.js?t=' + Date.now();
+          s.onload = function () { document.getElementById(id).innerHTML = window.__CONTENT_FALLBACK__ ? '<span class="ok">Var</span>' : '<span class="fail">Yok</span>'; };
+          s.onerror = function () { document.getElementById(id).innerHTML = '<span class="fail">Yok / 404</span>'; };
+          document.head.appendChild(s);
+          return;
+        }
+        var testFile = id === 'uploads' ? 'uploads/1772563518290-w4fjgwon6t.png' : 'images/logo1.png';
+        img.src = base + testFile + '?t=' + Date.now();
+      }
+      check(null, 'uploads');
+      check(null, 'images');
+      check(null, 'data');
+      setTimeout(function () {
+        var u = document.getElementById('uploads').textContent;
+        var i = document.getElementById('images').textContent;
+        if (u.indexOf('Yok') !== -1 || i.indexOf('Yok') !== -1) {
+          document.getElementById('sonuc').innerHTML = '<strong>Çözüm:</strong> GitHub repo’nuzda <code>uploads/</code> ve <code>images/</code> klasörleri yok. Terminalde: <code>git add uploads/ images/ data/</code> → <code>git commit -m "Gorseller"</code> → <code>git push</code> yapın.';
+        }
+      }, 2000);
+    })();
+  </script>
+</body>
+</html>
